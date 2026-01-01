@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 12: ENGLISH-SPEAKING COUNTRIES - Ultimate Edition</title>
+<style>
+  :root {
+    --primary: #F9A825; /* Gold representing 'English-speaking' wealth/culture */
+    --secondary: #00695C; /* Teal representing nature/landscapes */
+    --accent: #D84315; /* Burnt Orange for highlights */
+    --bg: #263238; /* Dark background */
+    --card: #37474F; /* Card background */
+    --text: #ECEFF1;
+    --correct: #00E676;
+    --wrong: #FF5252;
+  }
+
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+  
+  /* HEADER */
+  header {
+    background: #212121; padding: 15px 20px; border-bottom: 3px solid var(--primary);
+    position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .brand { font-size: 20px; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+  .stats { font-size: 14px; font-weight: bold; color: #B0BEC5; }
+
+  /* CONTAINER */
+  .container { max-width: 1000px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: 260px 1fr; gap: 25px; }
+  @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: #455A64; border-radius: 12px; padding: 15px; height: fit-content;
+    position: sticky; top: 90px; border: 1px solid #546E7A; max-height: 80vh; overflow-y: auto;
+  }
+  .nav-btn {
+    display: block; width: 100%; text-align: left; padding: 12px; border: none; background: transparent;
+    color: #CFD8DC; cursor: pointer; border-radius: 8px; font-size: 13px; margin-bottom: 5px; border-bottom: 1px solid #546E7A; font-weight: 600;
+  }
+  .nav-btn:hover { background: #546E7A; color: #fff; }
+  .nav-btn.active { background: var(--secondary); color: #fff; font-weight: 800; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+
+  /* MAIN CONTENT */
+  .slide { 
+    background: var(--card); padding: 30px; border-radius: 15px; border: 1px solid #546E7A;
+    min-height: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+  h2 { margin: 0 0 15px 0; color: var(--primary); font-size: 24px; border-bottom: 2px solid #546E7A; padding-bottom: 10px;}
+  .desc { color: #B0BEC5; font-style: italic; font-size: 15px; margin-bottom: 25px; }
+
+  /* READING & DIALOGUE SCROLL */
+  .scroll-content {
+    background: #263238; padding: 20px; border-radius: 10px; max-height: 400px; overflow-y: auto;
+    font-size: 16px; line-height: 1.7; border: 1px solid #546E7A; margin-bottom: 20px; color: #ECEFF1;
+  }
+  .line { padding: 10px; border-radius: 6px; margin-bottom: 8px; cursor: pointer; border-left: 4px solid transparent; }
+  .line:hover { background: #37474F; }
+  .line.active { background: #004D40; border-left-color: var(--secondary); font-weight: 600; }
+  .role { font-weight: 800; color: var(--primary); text-transform: uppercase; font-size: 12px; margin-right: 8px; }
+  .en { display: block; color: #FFF; font-weight: 500; }
+  .vi { display: block; font-size: 14px; color: #90A4AE; margin-top: 4px; font-style: italic; }
+  .hidden { display: none !important; }
+
+  /* QUIZ STYLES */
+  .q-block { margin-bottom: 35px; border-bottom: 1px dashed #546E7A; padding-bottom: 25px; }
+  .q-text { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #FFF; }
+  .q-vi { font-size: 15px; color: #B0BEC5; margin-bottom: 15px; font-style: italic; }
+
+  /* OPTIONS GRID */
+  .opts-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .opt-btn {
+    padding: 14px 20px; background: #455A64; border: 2px solid #546E7A; border-radius: 12px; color: #ECEFF1;
+    cursor: pointer; transition: 0.2s; font-size: 15px; font-weight: 600;
+    flex: 1 1 45%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .opt-btn:hover { background: #546E7A; border-color: var(--secondary); transform: translateY(-2px); }
+  .opt-sub { font-size: 13px; color: #B0BEC5; margin-top: 4px; font-style: italic; font-weight: 400; }
+
+  /* FEEDBACK */
+  .opt-btn.correct { background: #1B5E20; border-color: var(--correct); color: #fff; pointer-events: none; }
+  .opt-btn.wrong { background: #B71C1C; border-color: var(--wrong); color: #fff; opacity: 0.7; pointer-events: none; }
+  
+  .expl-box {
+    margin-top: 15px; padding: 15px; background: #004D40; border-left: 5px solid var(--secondary);
+    border-radius: 6px; font-size: 14px; color: #E0F2F1; display: none; animation: slideDown 0.3s;
+  }
+  .expl-title { font-weight: 800; color: var(--secondary); text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 5px; }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:translateY(0)} }
+
+  /* FOOTER */
+  .footer {
+    position: fixed; bottom: 0; left: 0; width: 100%; background: #263238;
+    padding: 12px; display: flex; justify-content: center; gap: 15px; border-top: 1px solid #455A64; z-index: 200;
+  }
+  .ctrl-btn {
+    background: #455A64; color: #ECEFF1; border: 1px solid #90A4AE; padding: 10px 25px; border-radius: 25px;
+    cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s;
+  }
+  .ctrl-btn:hover { background: #546E7A; }
+  .ctrl-btn.active { background: var(--primary); color: #263238; border-color: var(--primary); box-shadow: 0 0 10px rgba(249, 168, 37, 0.5); }
+  .ctrl-btn.music-on { background: #6A1B9A; border-color: #6A1B9A; animation: glow 1.5s infinite; color: white; }
+  @keyframes glow { 0%{box-shadow:0 0 5px #6A1B9A;} 50%{box-shadow:0 0 15px #6A1B9A;} 100%{box-shadow:0 0 5px #6A1B9A;} }
+
+  .next-btn {
+    background: var(--secondary); color: white; padding: 12px; width: 100%; border: none;
+    border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; display: none; font-size: 16px;
+  }
+  .next-btn:hover { background: #004D40; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .slide { padding: 15px; }
+    .opts-grid { flex-direction: column; }
+    .opt-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">UNIT 12: ENGLISH-SPEAKING COUNTRIES</div>
+  <div class="stats">
+    Tiến độ: <span id="qCount">0</span>/<span id="totalQ">0</span> 
+    <span class="score-box">Điểm: <span id="score">0</span></span>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar" id="sidebar">
+    </aside>
+
+  <main id="main">
+    </main>
+</div>
+
+<div class="footer">
+  <button class="ctrl-btn" id="btnMusic" onclick="toggleMusic()">🎵 Nhạc: OFF</button>
+  <button class="ctrl-btn active" id="btnVi" onclick="toggleVi()">🇻🇳 Dịch: ON</button>
+  <button class="ctrl-btn" onclick="if(confirm('Làm lại từ đầu?')) location.reload()">↻ Reset</button>
+</div>
+
+<script>
+/* ==========================================================================
+   DATABASE (UNIT 12 COMPLETE - Global Success 7)
+   Includes ALL sections from images provided.
+   ========================================================================== */
+const DATA = [
+  // --- SECTION 1: GETTING STARTED ---
+  {
+    id: "gs_read", title: "1. Getting Started", desc: "Listen & Read: A holiday in Australia", type: "dialogue",
+    script: [
+      {r:"Mark", e:"How was your holiday in Australia, Phong?", v:"Kỳ nghỉ ở Úc của bạn thế nào?"},
+      {r:"Phong", e:"It was fantastic! I got to use my English in real life: asking for directions, reading maps...", v:"Tuyệt vời! Tớ được dùng tiếng Anh thực tế: hỏi đường, đọc bản đồ..."},
+      {r:"Mark", e:"Oh... Your English is much better.", v:"Ồ... Tiếng Anh của bạn tốt hơn nhiều."},
+      {r:"Phong", e:"Thanks.", v:"Cảm ơn."},
+      {r:"Mark", e:"Did you travel a lot?", v:"Bạn đi du lịch nhiều không?"},
+      {r:"Phong", e:"Just around Melbourne, the city with four seasons in a day.", v:"Chỉ quanh Melbourne, thành phố có 4 mùa trong ngày."},
+      {r:"Mark", e:"Wow... I didn't know that. What did you see?", v:"Wow... Tớ không biết đấy. Bạn thấy gì?"},
+      {r:"Phong", e:"We went penguin watching.", v:"Chúng tớ đi ngắm chim cánh cụt."},
+      {r:"Mark", e:"It sounds pretty exciting.", v:"Nghe thú vị đấy."},
+      {r:"Phong", e:"It was. Australia has amazing landscapes.", v:"Đúng vậy. Úc có phong cảnh tuyệt vời."},
+      {r:"Mark", e:"Yes, and Australians love outdoor activities.", v:"Và người Úc thích hoạt động ngoài trời."},
+      {r:"Phong", e:"Right. There were plenty of people enjoying the parks and beaches.", v:"Đúng. Rất nhiều người ở công viên và bãi biển."}
+    ]
+  },
+  {
+    id: "gs_ex2", title: "Getting Started - Ex 2", desc: "Topic of conversation", type: "quiz",
+    qs: [
+      {q:"What are Phong and Mark talking about?", v:"Họ đang nói về gì?", o:[{t:"A. Phong's holiday in Australia",v:"Kỳ nghỉ của Phong"},{t:"B. English-speaking countries",v:""},{t:"C. The tour to Phillip Island",v:""}], a:0, e:"Chủ đề xuyên suốt là kỳ nghỉ của Phong."}
+    ]
+  },
+  {
+    id: "gs_ex3", title: "Getting Started - Ex 3", desc: "True or False", type: "quiz",
+    qs: [
+      {q:"1. In Australia, Phong used English in real life.", v:"Phong dùng tiếng Anh đời thực.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Phong: 'got to use my English in real life'."},
+      {q:"2. Phong visited some museums.", v:"Phong thăm bảo tàng.", o:[{t:"False",v:"Sai"},{t:"True",v:"Đúng"}], a:0, e:"Không nhắc đến."},
+      {q:"3. Phillip Island is far from Melbourne.", v:"Đảo Phillip xa Melbourne.", o:[{t:"False",v:"Sai"},{t:"True",v:"Đúng"}], a:0, e:"Không có thông tin khoảng cách."},
+      {q:"4. Australia is beautiful.", v:"Nước Úc xinh đẹp.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Phong: 'amazing landscapes'."},
+      {q:"5. Australians love outdoor activities.", v:"Người Úc thích hoạt động ngoài trời.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Mark: 'Australians love outdoor activities'."}
+    ]
+  },
+  {
+    id: "gs_ex4", title: "Getting Started - Ex 4", desc: "Complete sentences", type: "quiz",
+    qs: [
+      {q:"1. This is a picture of the ______ in my village.", v:"Bức tranh về...", o:[{t:"landscape",v:"phong cảnh"},{t:"sunset",v:""},{t:"island",v:""}], a:0, e:"Landscape."},
+      {q:"2. - Where did you go ______? - On the beach.", v:"Đi ... ở đâu?", o:[{t:"penguin watching",v:"ngắm cánh cụt"},{t:"sunset",v:""}], a:0, e:"Penguin watching."},
+      {q:"3. - Is Phu Quoc a(n) ______? - Yes, it is.", v:"Phú Quốc là...", o:[{t:"island",v:"đảo"},{t:"landscape",v:""}], a:0, e:"Island."},
+      {q:"4. We had dinner on the beach after ______.", v:"Ăn tối sau khi...", o:[{t:"sunset",v:"hoàng hôn"},{t:"island",v:""}], a:0, e:"Sunset."},
+      {q:"5. Most ______ like outdoor sports and games.", v:"Hầu hết ... thích thể thao.", o:[{t:"Australians",v:"người Úc"},{t:"island",v:""}], a:0, e:"Australians."}
+    ]
+  },
+  {
+    id: "gs_ex5", title: "Getting Started - Ex 5", desc: "Capitals Quiz", type: "quiz",
+    qs: [
+      {q:"1. Capital of The USA?", v:"Thủ đô Mỹ?", o:[{t:"Washington D.C.",v:""},{t:"New York",v:""}], a:0, e:"Washington D.C."},
+      {q:"2. Capital of The UK?", v:"Thủ đô Anh?", o:[{t:"London",v:""},{t:"Manchester",v:""}], a:0, e:"London."},
+      {q:"3. Capital of Australia?", v:"Thủ đô Úc?", o:[{t:"Canberra",v:""},{t:"Sydney",v:""}], a:0, e:"Canberra."},
+      {q:"4. Capital of Canada?", v:"Thủ đô Canada?", o:[{t:"Ottawa",v:""},{t:"Toronto",v:""}], a:0, e:"Ottawa."},
+      {q:"5. Capital of New Zealand?", v:"Thủ đô NZ?", o:[{t:"Wellington",v:""},{t:"Auckland",v:""}], a:0, e:"Wellington."}
+    ]
+  },
+
+  // --- A CLOSER LOOK 1 ---
+  {
+    id: "cl1_ex1", title: "2. A Closer Look 1 - Ex 1", desc: "Label the pictures", type: "quiz",
+    qs: [
+      {q:"1. A hopping animal in Australia.", v:"Con vật nhảy ở Úc.", o:[{t:"Kangaroo",v:"Chuột túi"},{t:"Koala",v:""}], a:0, e:"Kangaroo."},
+      {q:"2. A country surrounded by water.", v:"Nước bao quanh bởi nước.", o:[{t:"Island country",v:"Đảo quốc"},{t:"Castle",v:""}], a:0, e:"Island country."},
+      {q:"3. Art on skin.", v:"Nghệ thuật trên da.", o:[{t:"Tattoo",v:"Hình xăm"},{t:"Kilt",v:""}], a:0, e:"Tattoo."},
+      {q:"4. A traditional skirt for Scottish men.", v:"Váy truyền thống nam Scotland.", o:[{t:"Scottish kilt",v:"Váy Kilt"},{t:"Castle",v:""}], a:0, e:"Scottish kilt."},
+      {q:"5. A large strong building from the past.", v:"Tòa nhà lớn kiên cố.", o:[{t:"Castle",v:"Lâu đài"},{t:"Coastline",v:""}], a:0, e:"Castle."},
+      {q:"6. Land along the sea.", v:"Đất dọc biển.", o:[{t:"Coastline",v:"Đường bờ biển"},{t:"Island",v:""}], a:0, e:"Coastline."}
+    ]
+  },
+  {
+    id: "cl1_ex2", title: "A Closer Look 1 - Ex 2", desc: "Complete with: native, unique, amazing, local, ancient", type: "quiz",
+    qs: [
+      {q:"1. From the top of the mountain, we had a(n) ______ view.", v:"Tầm nhìn...", o:[{t:"amazing",v:"tuyệt vời"},{t:"native",v:""},{t:"local",v:""}], a:0, e:"Amazing view."},
+      {q:"2. Scotland is famous for its long history and ______ castles.", v:"Lâu đài...", o:[{t:"ancient",v:"cổ kính"},{t:"unique",v:""}], a:0, e:"Ancient castles."},
+      {q:"3. The long fences in Australia are ______.", v:"Hàng rào...", o:[{t:"unique",v:"độc đáo"},{t:"native",v:""}], a:0, e:"Unique."},
+      {q:"4. When you visit a new place, talk to the ______ people.", v:"Người...", o:[{t:"local",v:"địa phương"},{t:"ancient",v:""}], a:0, e:"Local people."},
+      {q:"5. Kangaroos are ______ to Australia.", v:"...với nước Úc.", o:[{t:"native",v:"bản địa"},{t:"amazing",v:""}], a:0, e:"Native to."}
+    ]
+  },
+  {
+    id: "cl1_pron", title: "A Closer Look 1 - Pronunciation", desc: "Intonation", type: "quiz",
+    qs: [
+      {q:"1. Can you speak English? (Yes/No Question)", v:"Ngữ điệu?", o:[{t:"Rising (↗)",v:"Lên giọng"},{t:"Falling (↘)",v:"Xuống giọng"}], a:0, e:"Câu hỏi Yes/No -> Lên giọng."},
+      {q:"2. Is Australia an island? (Yes/No Question)", v:"Ngữ điệu?", o:[{t:"Rising (↗)",v:"Lên giọng"},{t:"Falling (↘)",v:"Xuống giọng"}], a:0, e:"Lên giọng."},
+      {q:"3. Will you visit Washington next year? (Yes/No Question)", v:"Ngữ điệu?", o:[{t:"Rising (↗)",v:"Lên giọng"},{t:"Falling (↘)",v:"Xuống giọng"}], a:0, e:"Lên giọng."},
+      {q:"4. What is the capital of Scotland? (Wh- Question)", v:"Ngữ điệu?", o:[{t:"Falling (↘)",v:"Xuống giọng"},{t:"Rising (↗)",v:"Lên giọng"}], a:0, e:"Câu hỏi Wh- -> Xuống giọng."},
+      {q:"5. How big is Canada? (Wh- Question)", v:"Ngữ điệu?", o:[{t:"Falling (↘)",v:"Xuống giọng"},{t:"Rising (↗)",v:"Lên giọng"}], a:0, e:"Xuống giọng."}
+    ]
+  },
+
+  // --- A CLOSER LOOK 2 ---
+  {
+    id: "cl2_ex1", title: "3. A Closer Look 2 - Ex 1", desc: "Complete with a / an / the", type: "quiz",
+    qs: [
+      {q:"1. Is Washington D.C. ______ capital of the USA?", v:"Là thủ đô...", o:[{t:"the",v:""},{t:"a",v:""},{t:"an",v:""}], a:0, e:"The capital (duy nhất)."},
+      {q:"2. Can you give me ______ example?", v:"Một ví dụ...", o:[{t:"an",v:""},{t:"a",v:""}], a:0, e:"An example (nguyên âm)."},
+      {q:"3. The London Eye is ______ great attraction.", v:"Một điểm thu hút...", o:[{t:"a",v:""},{t:"the",v:""}], a:0, e:"A great attraction."},
+      {q:"4. Canada is ______ very cold country.", v:"Một đất nước lạnh...", o:[{t:"a",v:""},{t:"the",v:""}], a:0, e:"A very cold country."},
+      {q:"5. I love ______ New Zealand's countryside.", v:"Yêu vùng quê...", o:[{t:"X (no article)",v:""},{t:"the",v:""}], a:0, e:"Sở hữu cách -> Không dùng mạo từ."}
+    ]
+  },
+  {
+    id: "cl2_ex2", title: "A Closer Look 2 - Ex 2", desc: "Put 'the' where necessary", type: "quiz",
+    qs: [
+      {q:"1. ______ Statue of Liberty is in ______ New York.", v:"Tượng Nữ thần...", o:[{t:"The / X",v:""},{t:"The / The",v:""}], a:0, e:"The Statue (tên riêng có of). New York (tên TP -> X)."},
+      {q:"2. ______ Scotland is a part of ______ UK.", v:"Scotland thuộc UK.", o:[{t:"X / the",v:""},{t:"The / the",v:""}], a:0, e:"Scotland (X). The UK (có Kingdom -> The)."},
+      {q:"3. ______ New Zealand consists of ______ North Island...", v:"NZ gồm Đảo Bắc...", o:[{t:"X / the",v:""},{t:"The / the",v:""}], a:0, e:"New Zealand (X). The North Island (tên đảo cụ thể -> The)."},
+      {q:"4. ______ Disneyland... one of ______ biggest...", v:"Disneyland... lớn nhất...", o:[{t:"X / the",v:""},{t:"The / the",v:""}], a:0, e:"Disneyland (X). The biggest (so sánh nhất)."},
+      {q:"5. ______ Bangkok is ______ most popular city...", v:"Bangkok là TP phổ biến nhất...", o:[{t:"X / the",v:""},{t:"The / the",v:""}], a:0, e:"Bangkok (X). The most popular (so sánh nhất)."}
+    ]
+  },
+  {
+    id: "cl2_ex3", title: "A Closer Look 2 - Ex 3", desc: "People and Places (a / an / the)", type: "quiz",
+    qs: [
+      {q:"1. People of Canada: (singular) ______", v:"Người Canada (số ít)", o:[{t:"a Canadian",v:""},{t:"an Canadian",v:""}], a:0, e:"A Canadian."},
+      {q:"People of Canada: (plural) ______", v:"Người Canada (số nhiều)", o:[{t:"Canadians",v:""},{t:"The Canadians",v:""}], a:0, e:"Canadians."},
+      {q:"2. People of The USA: (singular) ______", v:"Người Mỹ (số ít)", o:[{t:"an American",v:""},{t:"a American",v:""}], a:0, e:"An American."},
+      {q:"People of The USA: (plural) ______", v:"Người Mỹ (số nhiều)", o:[{t:"Americans",v:""},{t:"The Americans",v:""}], a:0, e:"Americans."},
+      {q:"3. People of England: (plural) ______", v:"Người Anh (tập hợp)", o:[{t:"the English",v:""},{t:"Englishs",v:""}], a:0, e:"The English."}
+    ]
+  },
+  {
+    id: "cl2_ex4", title: "A Closer Look 2 - Ex 4", desc: "Fill in a / an / the", type: "quiz",
+    qs: [
+      {q:"1. The man... is ______ Englishman.", v:"Là người Anh.", o:[{t:"an",v:""},{t:"a",v:""}], a:0, e:"An Englishman."},
+      {q:"2. ______ River Thames runs through London.", v:"Sông Thames...", o:[{t:"The",v:""},{t:"A",v:""},{t:"X",v:""}], a:0, e:"Tên sông -> The."},
+      {q:"3. Here is ______ map of Edinburgh.", v:"Bản đồ...", o:[{t:"a",v:""},{t:"the",v:""}], a:0, e:"Lần đầu nhắc đến -> a map."},
+      {q:"4. What is ______ most popular sport?", v:"Môn thể thao phổ biến nhất?", o:[{t:"the",v:""},{t:"a",v:""}], a:0, e:"So sánh nhất -> the."},
+      {q:"5. We want to visit ______ attraction in Sydney.", v:"Một điểm thu hút...", o:[{t:"an",v:""},{t:"a",v:""}], a:0, e:"An attraction."}
+    ]
+  },
+
+  // --- COMMUNICATION ---
+  {
+    id: "comm_ex1", title: "4. Communication", desc: "Everyday English - Amazement", type: "dialogue",
+    script: [
+      {r:"Mark", e:"Scottish men wear kilts, short skirts...", v:"Đàn ông Scotland mặc váy kilt..."},
+      {r:"Lan", e:"Wow... I didn't know that!", v:"Wow... Tớ không biết đấy!"},
+      {r:"Lan", e:"Walt Disney World... attracted nearly 21 million visitors.", v:"Walt Disney World... hút 21 triệu khách."},
+      {r:"Tom", e:"Amazing!", v:"Kinh ngạc thật!"}
+    ]
+  },
+  {
+    id: "comm_ex3", title: "Communication - Ex 3", desc: "Facts about countries", type: "quiz",
+    qs: [
+      {q:"1. Famous for kangaroos.", v:"Nổi tiếng chuột túi.", o:[{t:"Australia",v:""},{t:"USA",v:""}], a:0, e:"Australia."},
+      {q:"2. Large population, smaller than China/India.", v:"Dân số lớn.", o:[{t:"The USA",v:""},{t:"Canada",v:""}], a:0, e:"The USA."},
+      {q:"3. Close to North Pole, very cold.", v:"Gần Bắc Cực.", o:[{t:"Canada",v:""},{t:"UK",v:""}], a:0, e:"Canada."},
+      {q:"4. Famous for royal family.", v:"Hoàng gia.", o:[{t:"The UK",v:""},{t:"USA",v:""}], a:0, e:"The UK."},
+      {q:"5. Small island country in Pacific Ocean.", v:"Đảo nhỏ TBD.", o:[{t:"New Zealand",v:""},{t:"Australia",v:""}], a:0, e:"New Zealand."}
+    ]
+  },
+
+  // --- SKILLS 1 ---
+  {
+    id: "skills1_read", title: "5. Skills 1 - Reading", desc: "New Zealand", type: "reading",
+    content: [
+      {e:"New Zealand is an island country in the Pacific Ocean. It is one of the most interesting countries in the world.", v:"NZ là đảo quốc ở TBD. Một trong những nước thú vị nhất."},
+      {e:"Everywhere you go, you can see amazing natural landscapes: green mountains, shining beaches, high waterfalls, and ancient forests.", v:"Cảnh đẹp tự nhiên: núi xanh, biển nắng, thác cao, rừng cổ."},
+      {e:"You can visit the beautiful place where they filmed The Lord of the Rings, or historic Queenstown.", v:"Thăm nơi quay Chúa Nhẫn, hoặc Queenstown lịch sử."},
+      {e:"New Zealand is rich in culture. Most visitors love its unique Maori culture. The Maori are native people famous for tattoos and haka dance.", v:"NZ giàu văn hóa. Du khách thích văn hóa Maori độc đáo. Người Maori nổi tiếng với hình xăm và điệu nhảy haka."}
+    ]
+  },
+  {
+    id: "skills1_ex2", title: "Skills 1 - Ex 2", desc: "Match words with meanings", type: "quiz",
+    qs: [
+      {q:"1. shining", v:"tỏa sáng/nắng", o:[{t:"c. bright and sunny",v:"sáng và nắng"},{t:"a. connected with past",v:""}], a:0, e:"Shining = Bright."},
+      {q:"2. ancient", v:"cổ đại", o:[{t:"d. very, very old",v:"rất rất cũ"},{t:"b. having a lot",v:""}], a:0, e:"Ancient = Very old."},
+      {q:"3. historic", v:"lịch sử", o:[{t:"a. connected with the past",v:"liên quan quá khứ"},{t:"c. bright",v:""}], a:0, e:"Historic = Connected with past."},
+      {q:"4. rich", v:"phong phú", o:[{t:"b. having a lot",v:"có nhiều"},{t:"d. old",v:""}], a:0, e:"Rich in culture = Having a lot of culture."}
+    ]
+  },
+  {
+    id: "skills1_ex3", title: "Skills 1 - Ex 3", desc: "Choose correct answer", type: "quiz",
+    qs: [
+      {q:"1. New Zealand is a ______ country.", v:"Là nước...", o:[{t:"C. beautiful",v:"đẹp"},{t:"A. strange",v:""}], a:0, e:"Bài đọc: 'amazing natural landscapes'."},
+      {q:"2. A natural attraction is its ______.", v:"Điểm thu hút tự nhiên...", o:[{t:"B. shining beaches",v:"biển nắng"},{t:"A. Maori culture",v:""}], a:0, e:"Maori culture là văn hóa, beaches là tự nhiên."},
+      {q:"3. New Zealanders love ______.", v:"Người dân yêu...", o:[{t:"C. outdoor activities",v:"hoạt động ngoài trời"},{t:"A. haka",v:""}], a:0, e:"Bài đọc: 'great country for lovers of outdoor activities'."},
+      {q:"4. The haka dance is an example of ______.", v:"Múa haka là ví dụ...", o:[{t:"A. the Maori culture",v:"văn hóa Maori"},{t:"B. history",v:""}], a:0, e:"Bài đọc: 'unique Maori culture... haka dance'."}
+    ]
+  },
+
+  // --- SKILLS 2 ---
+  {
+    id: "skills2_listen", title: "6. Skills 2 - Listening", desc: "A tour around London", type: "dialogue",
+    script: [
+      {r:"Guide", e:"Welcome to London tour. We start at 9:30 at Buckingham Palace.", v:"Bắt đầu 9:30 tại Điện Buckingham."},
+      {r:"Guide", e:"Watch Changing of the Guard. Then lunch at 1:00 p.m.", v:"Xem đổi gác. Ăn trưa 1:00 chiều."},
+      {r:"Guide", e:"Boat ride on River Thames at 3:15 p.m.", v:"Đi thuyền sông Thames 3:15 chiều."},
+      {r:"Guide", e:"Return to hotel at 5:00 p.m.", v:"Về khách sạn 5:00 chiều."}
+    ],
+    qs: [
+      {q:"When do they watch the Changing of the Guard?", v:"Xem đổi gác khi nào?", o:[{t:"9:30 a.m.",v:""},{t:"10:00 a.m.",v:""}], a:0, e:"Tại Buckingham Palace lúc 9:30."},
+      {q:"When is lunch?", v:"Ăn trưa?", o:[{t:"1:00 p.m.",v:""},{t:"12:00",v:""}], a:0, e:"1:00 p.m."},
+      {q:"When is the boat ride?", v:"Đi thuyền?", o:[{t:"3:15 p.m.",v:""},{t:"3:00 p.m.",v:""}], a:0, e:"3:15 p.m."}
+    ]
+  },
+  {
+    id: "skills2_ex3", title: "Skills 2 - Ex 3", desc: "Complete sentences (One Word)", type: "quiz",
+    qs: [
+      {q:"1. The ______ and her family live in Buckingham Palace.", v:"Ai sống ở Buckingham?", o:[{t:"Queen",v:"Nữ hoàng"},{t:"King",v:""}], a:0, e:"Queen."},
+      {q:"2. See the Queen's beautiful ______.", v:"Khu vườn đẹp của Nữ hoàng.", o:[{t:"garden",v:"vườn"},{t:"house",v:""}], a:0, e:"Garden."},
+      {q:"3. Another name for Big Ben is the ______ Tower.", v:"Tháp đồng hồ.", o:[{t:"Clock",v:"Đồng hồ"},{t:"Bell",v:""}], a:0, e:"Clock Tower."},
+      {q:"4. After lunch, take ______.", v:"Chụp ảnh.", o:[{t:"photos",v:"ảnh"},{t:"buses",v:""}], a:0, e:"Take photos."},
+      {q:"5. See historic ______ along the river.", v:"Tòa nhà lịch sử.", o:[{t:"buildings",v:"tòa nhà"},{t:"people",v:""}], a:0, e:"Buildings."}
+    ]
+  },
+
+  // --- LOOKING BACK ---
+  {
+    id: "lb_ex1", title: "7. Looking Back - Ex 1", desc: "Vocabulary: Pictures", type: "quiz",
+    qs: [
+      {q:"1. Both England and New Zealand are ______ countries.", v:"Nước nói tiếng Anh.", o:[{t:"English-speaking",v:""},{t:"Asian",v:""}], a:0, e:"English-speaking."},
+      {q:"2. A great attraction of Scotland is the ______.", v:"Lâu đài.", o:[{t:"castle",v:""},{t:"beach",v:""}], a:0, e:"Castle."},
+      {q:"3. People go sightseeing by taking a ______.", v:"Đi thuyền.", o:[{t:"boat ride",v:""},{t:"bus",v:""}], a:0, e:"Boat ride."},
+      {q:"4. Most Maori men have ______ on their arms.", v:"Hình xăm.", o:[{t:"tattoos",v:""},{t:"rings",v:""}], a:0, e:"Tattoos."},
+      {q:"5. California is famous for its long sunny ______.", v:"Bờ biển.", o:[{t:"coastline",v:""},{t:"river",v:""}], a:0, e:"Coastline."}
+    ]
+  },
+  {
+    id: "lb_ex2", title: "Looking Back - Ex 2", desc: "Choose the best answer", type: "quiz",
+    qs: [
+      {q:"1. - What do you call the people from Canada? - ______.", v:"Người Canada.", o:[{t:"A. Canadians",v:""},{t:"B. Canadian",v:""},{t:"C. Canada people",v:""}], a:0, e:"Canadians (số nhiều)."},
+      {q:"2. Scotland, with its ______ landscapes...", v:"Phong cảnh tuyệt vời.", o:[{t:"B. amazing",v:"tuyệt vời"},{t:"A. warm",v:""},{t:"C. local",v:""}], a:0, e:"Amazing landscapes."},
+      {q:"3. - What is a ______ of London? - The red telephone box.", v:"Biểu tượng.", o:[{t:"B. symbol",v:"biểu tượng"},{t:"A. capital",v:""},{t:"C. landscape",v:""}], a:0, e:"Symbol."},
+      {q:"4. Niagara Falls is a great ______...", v:"Điểm thu hút.", o:[{t:"C. attraction",v:"điểm thu hút"},{t:"A. forest",v:""}], a:0, e:"Attraction."},
+      {q:"5. Aborigines are the ______ people of Australia.", v:"Thổ dân là người bản địa.", o:[{t:"A. native",v:"bản địa"},{t:"B. historical",v:""}], a:0, e:"Native people."}
+    ]
+  },
+  {
+    id: "lb_ex3", title: "Looking Back - Ex 3", desc: "Articles: a/an/the", type: "quiz",
+    qs: [
+      {q:"1. Auckland is ______ biggest city.", v:"TP lớn nhất.", o:[{t:"the",v:""},{t:"a",v:""}], a:0, e:"So sánh nhất -> The."},
+      {q:"2. ______ castle is ______ strong building.", v:"Lâu đài là tòa nhà kiên cố.", o:[{t:"A / a",v:""},{t:"The / the",v:""}], a:0, e:"Định nghĩa chung -> A."},
+      {q:"3. Surrounding ______ UK is ______ Atlantic Ocean.", v:"Quanh Anh là ĐTD.", o:[{t:"the / the",v:""},{t:"X / X",v:""}], a:0, e:"The UK / The Atlantic Ocean."},
+      {q:"4. Hawaii is ______ state of ______ USA.", v:"Hawaii là bang của Mỹ.", o:[{t:"a / the",v:""},{t:"the / a",v:""}], a:0, e:"A state / The USA."},
+      {q:"5. ______ attraction is ______ interesting place.", v:"Điểm thu hút là nơi thú vị.", o:[{t:"An / an",v:""},{t:"A / a",v:""}], a:0, e:"An attraction / An interesting place."}
+    ]
+  },
+  {
+    id: "lb_ex4", title: "Looking Back - Ex 4", desc: "Correct Mistakes", type: "quiz",
+    qs: [
+      {q:"1. Ottawa is a capital of Canada.", v:"Sửa lỗi.", o:[{t:"a -> the",v:"Thủ đô duy nhất"},{t:"Canada",v:""}], a:0, e:"The capital."},
+      {q:"2. He's the Englishman.", v:"Sửa lỗi.", o:[{t:"the -> an",v:"Một người Anh"},{t:"He's",v:""}], a:0, e:"An Englishman (chung chung)."},
+      {q:"3. They use an map.", v:"Sửa lỗi.", o:[{t:"an -> a",v:"Map phụ âm"},{t:"map",v:""}], a:0, e:"A map."},
+      {q:"4. See a Big Ben.", v:"Sửa lỗi.", o:[{t:"a -> (bỏ)",v:"Tên riêng"},{t:"Big Ben",v:""}], a:0, e:"Big Ben (không dùng mạo từ)."},
+      {q:"5. Ice hockey, the winter sport.", v:"Sửa lỗi.", o:[{t:"the -> a",v:"Một môn thể thao"},{t:"sport",v:""}], a:0, e:"A winter sport."}
+    ]
+  }
+];
+
+/* ==========================================================================
+   ENGINE
+   ========================================================================== */
+let totalQ = 0;
+let answeredQ = 0;
+let score = 0;
+let isMusicOn = false;
+let isViVisible = true;
+let audioCtx, musicInterval;
+let synth = window.speechSynthesis;
+let voices = [];
+
+DATA.forEach(s => { if(s.qs) totalQ += s.qs.length; });
+
+window.onload = () => {
+  if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => { voices = synth.getVoices(); };
+  setTimeout(() => { voices = synth.getVoices(); }, 500);
+  document.getElementById('totalQ').innerText = totalQ;
+  renderSidebar();
+  loadSlide(0);
+};
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '';
+  DATA.forEach((sec, i) => {
+    html += `<button class="nav-btn ${i===0?'active':''}" id="nav-${i}" onclick="loadSlide(${i})">
+      ${sec.title}
+    </button>`;
+  });
+  sb.innerHTML = html;
+}
+
+function loadSlide(idx) {
+  stopAudio();
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`nav-${idx}`).classList.add('active');
+
+  const data = DATA[idx];
+  const main = document.getElementById('main');
+  let html = `<div class="slide"><h2>${data.title}</h2><div class="desc">${data.desc}</div>`;
+
+  if (data.type === 'dialogue') {
+    html += `<div style="margin-bottom:10px;"><button class="ctrl-btn active" onclick="playScript(${idx})">▶ Nghe hội thoại</button></div>
+             <div class="scroll-content">`;
+    data.script.forEach((l, i) => {
+      html += `<div class="line" id="line-${i}" onclick="speakLine(${idx}, ${i})"><span class="role">${l.r}:</span> <span class="en">${l.e}</span><span class="vi ${isViVisible?'':'hidden'}">${l.v}</span></div>`;
+    });
+    html += `</div>`;
+  } else if (data.type === 'reading' || data.type === 'fill') {
+    html += `<div class="scroll-content">`;
+    data.content.forEach(p => {
+      html += `<p style="margin-bottom:12px"><span class="en" style="font-weight:600">${p.e}</span><span class="vi ${isViVisible?'':'hidden'}">${p.v}</span></p>`;
+    });
+    html += `</div>`;
+  }
+
+  if (data.qs) {
+    data.qs.forEach((q, qIdx) => {
+      html += `<div class="q-block" id="q-${idx}-${qIdx}">
+        <div class="q-text">${q.q}</div>
+        <div class="q-vi ${isViVisible?'':'hidden'}">${q.v}</div>
+        <div class="opts-grid">`;
+      q.o.forEach((opt, oIdx) => {
+        html += `<button class="opt-btn" onclick="checkAns(this, ${idx}, ${qIdx}, ${oIdx}, ${q.a})"><span>${opt.t}</span><span class="opt-sub ${isViVisible?'':'hidden'}">${opt.v}</span></button>`;
+      });
+      html += `</div><div class="expl-box" id="expl-${idx}-${qIdx}"><span class="expl-title">GIẢI THÍCH:</span> ${q.e}</div></div>`;
+    });
+  }
+  
+  if(idx < DATA.length - 1) html += `<button class="next-btn" style="display:block" onclick="loadSlide(${idx+1})">Tiếp theo ➜</button>`;
+  html += `</div>`;
+  main.innerHTML = html;
+}
+
+function checkAns(btn, sIdx, qIdx, uAns, cAns) {
+  const parent = btn.parentElement;
+  const btns = parent.getElementsByClassName('opt-btn');
+  for(let b of btns) b.style.pointerEvents = 'none';
+  document.getElementById(`expl-${sIdx}-${qIdx}`).style.display = 'block';
+
+  if (uAns === cAns) {
+    btn.classList.add('correct');
+    score += 10;
+    document.getElementById('score').innerText = score;
+    setTimeout(() => { document.getElementById(`expl-${sIdx}-${qIdx}`).scrollIntoView({behavior:"smooth", block:"center"}); }, 500);
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredQ++;
+  document.getElementById('qCount').innerText = Math.min(answeredQ, totalQ);
+}
+
+function toggleMusic() {
+  isMusicOn = !isMusicOn;
+  const btn = document.getElementById('btnMusic');
+  btn.innerText = isMusicOn ? "🎵 Nhạc: ON" : "🎵 Nhạc: OFF";
+  btn.classList.toggle('music-on', isMusicOn);
+  if (isMusicOn) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playBeat();
+  } else { clearInterval(musicInterval); }
+}
+
+function playBeat() {
+  const notes = [293.66, 349.23, 440.00]; 
+  let step = 0;
+  function tick() {
+    if (!isMusicOn) return;
+    const now = audioCtx.currentTime;
+    if (step % 2 === 0) {
+      let osc = audioCtx.createOscillator();
+      let g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[Math.floor(Math.random()*notes.length)];
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.05, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.4);
+    }
+    step++;
+  }
+  musicInterval = setInterval(tick, 200);
+}
+
+function playScript(idx) {
+  if(isMusicOn) clearInterval(musicInterval);
+  const script = DATA[idx].script;
+  synth.cancel();
+  let i = 0;
+  function next() {
+    if (i >= script.length) {
+      if(isMusicOn) playBeat();
+      return;
+    }
+    const line = script[i];
+    const u = new SpeechSynthesisUtterance(line.e);
+    const voices = synth.getVoices();
+    const isFemale = ['Phong','Guide'].includes(line.r); 
+    u.voice = voices.find(v => v.name.includes(isFemale ? 'Male' : 'Female')) || voices[0];
+    u.rate = 0.9;
+    document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+    document.getElementById(`line-${i}`).classList.add('active');
+    u.onend = () => { i++; next(); };
+    synth.speak(u);
+  }
+  next();
+}
+
+function stopAudio() { synth.cancel(); if(isMusicOn) playBeat(); }
+
+function speakLine(sIdx, lIdx) {
+  synth.cancel();
+  const line = DATA[sIdx].script[lIdx];
+  const u = new SpeechSynthesisUtterance(line.e);
+  const voices = synth.getVoices();
+  u.voice = voices.find(v => v.name.includes(['Phong','Guide'].includes(line.r) ? 'Male' : 'Female')) || voices[0];
+  synth.speak(u);
+  document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+  document.getElementById(`line-${lIdx}`).classList.add('active');
+}
+
+function toggleVi() {
+  isViVisible = !isViVisible;
+  document.querySelectorAll('.vi, .q-vi, .opt-sub').forEach(el => el.classList.toggle('hidden', !isViVisible));
+  const btn = document.getElementById('btnVi');
+  btn.classList.toggle('active');
+  btn.innerText = isViVisible ? "🇻🇳 Dịch: ON" : "🇻🇳 Dịch: OFF";
+}
+
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => { voices = synth.getVoices(); };
+}
+</script>
+</body>
+</html>
